@@ -1,0 +1,392 @@
+import 'package:flutter/material.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  Widget _buildCategoryCard({required IconData icon, required String label}) {
+    return Container(
+      width: 76,
+      height: 80,
+      margin: const EdgeInsets.only(right: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 28, color: const Color(0xFF1E293B)),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF64748B),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProductCard({
+    required String imageUrl,
+    required String name,
+    required String rating,
+    required String price,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x05000000),
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Product Image Container
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              child: Image.network(
+                imageUrl,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, progress) {
+                  if (progress == null) return child;
+                  return const Center(
+                    child: SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0096A5)),
+                    ),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    color: const Color(0xFFF1F5F9),
+                    child: const Icon(Icons.broken_image_outlined, size: 32, color: Color(0xFF94A3B8)),
+                  );
+                },
+              ),
+            ),
+          ),
+          
+          // Product Details
+          Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1E293B),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      rating,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF64748B),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      price,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF1E293B),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          color: Color(0xFFE6F2EF), // Light mint base background
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              // 1. Top Custom App Bar
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Icon(Icons.menu, size: 28, color: Color(0xFF1E293B)),
+                    const Text(
+                      'Fashion',
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontFamily: 'serif', // Elegant cursive/serif look
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
+                        color: Color(0xFF1E293B),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        const Icon(Icons.notifications_none_outlined, size: 28, color: Color(0xFF1E293B)),
+                        const SizedBox(width: 16),
+                        GestureDetector(
+                          onTap: () {
+                            // Go back to Splash/Start for testing
+                            Navigator.pushReplacementNamed(context, '/');
+                          },
+                          child: const Icon(Icons.shopping_bag_outlined, size: 28, color: Color(0xFF1E293B)),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              // Scrollable Body Content
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 2. Promotional Banner
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+                        child: Container(
+                          width: double.infinity,
+                          height: 156,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF182232), // Dark Navy Banner color
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Stack(
+                            children: [
+                              // Text & Button Layout
+                              Padding(
+                                padding: const EdgeInsets.all(20.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Text(
+                                      '30% OFF',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    const Text(
+                                      'On Every Product Today',
+                                      style: TextStyle(
+                                        color: Color(0xFF94A3B8),
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 14),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Text(
+                                        'Shop Now',
+                                        style: TextStyle(
+                                          color: Color(0xFF1E293B),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              // Stylish Fashion Model Image Positioning on Right Side
+                              Positioned(
+                                right: 0,
+                                bottom: 0,
+                                top: 0,
+                                child: ClipRRect(
+                                  borderRadius: const BorderRadius.only(
+                                    topRight: Radius.circular(20),
+                                    bottomRight: Radius.circular(20),
+                                  ),
+                                  child: Image.network(
+                                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=400&auto=format&fit=crop',
+                                    fit: BoxFit.cover,
+                                    width: 170,
+                                    errorBuilder: (context, error, stackTrace) => const SizedBox(),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      // 3. Horizontal Categories Section
+                      const SizedBox(height: 12),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.only(left: 20.0, right: 8.0),
+                        child: Row(
+                          children: [
+                            _buildCategoryCard(icon: Icons.checkroom_outlined, label: 'Shirt'),
+                            _buildCategoryCard(icon: Icons.style_outlined, label: 'Hoodie'),
+                            _buildCategoryCard(icon: Icons.dry_cleaning_outlined, label: 'Pant'),
+                            _buildCategoryCard(icon: Icons.layers_outlined, label: 'Sweater'),
+                            _buildCategoryCard(icon: Icons.shopping_basket_outlined, label: 'Shoes'),
+                          ],
+                        ),
+                      ),
+
+                      // 4. Products Grid Section ("Top Product")
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 24.0, bottom: 12.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: const [
+                            Text(
+                              'Top Product',
+                              style: TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF1E293B),
+                              ),
+                            ),
+                            Text(
+                              'See All',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // 2-Column Product Grid
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: GridView.count(
+                          crossAxisCount: 2,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                          childAspectRatio: 0.72,
+                          children: [
+                            _buildProductCard(
+                              imageUrl: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=300&auto=format&fit=crop',
+                              name: 'Crated hay t-shirt',
+                              rating: '4.5(Reviews)',
+                              price: '₹ 320',
+                            ),
+                            _buildProductCard(
+                              imageUrl: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=300&auto=format&fit=crop',
+                              name: "White Men's Hoodies",
+                              rating: '4.5(Reviews)',
+                              price: '₹ 320',
+                            ),
+                            _buildProductCard(
+                              imageUrl: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=300&auto=format&fit=crop',
+                              name: 'Crated hay t-shirt',
+                              rating: '4.5(Reviews)',
+                              price: '₹ 320',
+                            ),
+                            _buildProductCard(
+                              imageUrl: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=300&auto=format&fit=crop',
+                              name: 'Blue Jeans Jacket',
+                              rating: '4.5(Reviews)',
+                              price: '₹ 550',
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+                  ),
+                ),
+              ),
+
+              // 5. Dark Bottom Navigation Bar
+              Container(
+                width: double.infinity,
+                height: 70,
+                color: const Color(0xFF182232), // Dark Navy Nav color
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Home (Selected) Tab
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: const Color(0x14FFFFFF),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: const [
+                          Icon(Icons.home_filled, color: Colors.white, size: 24),
+                          SizedBox(width: 6),
+                          Text(
+                            'Home',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.search, color: Color(0xFF64748B), size: 26),
+                    const Icon(Icons.chat_bubble_outline, color: Color(0xFF64748B), size: 26),
+                    const Icon(Icons.favorite_border, color: Color(0xFF64748B), size: 26),
+                    const Icon(Icons.person_outline, color: Color(0xFF64748B), size: 26),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
