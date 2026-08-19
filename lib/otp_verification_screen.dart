@@ -4,22 +4,15 @@ import 'login_option_screen.dart';
 class OtpVerificationScreen extends StatelessWidget {
   const OtpVerificationScreen({super.key});
 
-  // Helper widget to build individual OTP digit input boxes
-  Widget _buildOtpBox(
-    BuildContext context, {
-    required bool isFirst,
-    required bool isLast,
-  }) {
+  Widget _buildOtpBox(BuildContext context, {required bool isFirst, required bool isLast}) {
     return SizedBox(
       width: 60,
       height: 60,
       child: TextFormField(
         onChanged: (value) {
-          // Moves focus to next box on typing a digit
           if (value.length == 1 && !isLast) {
             FocusScope.of(context).nextFocus();
           }
-          // Moves focus to previous box on deleting a digit
           if (value.isEmpty && !isFirst) {
             FocusScope.of(context).previousFocus();
           }
@@ -28,13 +21,13 @@ class OtpVerificationScreen extends StatelessWidget {
         textAlign: TextAlign.center,
         maxLength: 1,
         style: const TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
+          fontSize: 22, 
+          fontWeight: FontWeight.bold, 
           color: Color(0xFF1E293B),
         ),
         decoration: InputDecoration(
-          counterText: "", // Hides length counter
-          fillColor: const Color(0xFFDDE2E7), // Box background color
+          counterText: "", 
+          fillColor: const Color(0xFFDDE2E7), 
           filled: true,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -59,15 +52,14 @@ class OtpVerificationScreen extends StatelessWidget {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        // Gradient background matching all project screens
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -75,32 +67,29 @@ class OtpVerificationScreen extends StatelessWidget {
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 16.0,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const SizedBox(height: 60),
 
-                  // 1. Center Message Circular Icon
+                  // Center Message Circular Icon
                   Container(
                     width: 100,
                     height: 100,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF7CCCD1), // Soft teal circle background
+                      color: Color(0xFF7CCCD1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.message_outlined, // Chat/Message bubble icon
+                      Icons.message_outlined,
                       size: 48,
-                      color: Color(0xFF1E293B), // Dark navy icon color
+                      color: Color(0xFF1E293B),
                     ),
                   ),
                   const SizedBox(height: 32),
 
-                  // 2. Title Section
+                  // Title Section
                   const Text(
                     'Verification',
                     style: TextStyle(
@@ -113,11 +102,14 @@ class OtpVerificationScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   const Text(
                     'Enter your OTP code number',
-                    style: TextStyle(fontSize: 16, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Color(0xFF64748B),
+                    ),
                   ),
                   const SizedBox(height: 48),
 
-                  // 3. Four OTP Boxes Row
+                  // Four OTP Boxes Row
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
@@ -129,7 +121,7 @@ class OtpVerificationScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 40),
 
-                  // 4. Action Button ("Get Start")
+                  // Action Button ("Get Start")
                   GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -143,11 +135,11 @@ class OtpVerificationScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B), // Navy/Slate Blue
+                        color: const Color(0xFF1E293B),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x4D1E293B), // Drop shadow
+                            color: Color(0x4D1E293B),
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),
@@ -168,9 +160,9 @@ class OtpVerificationScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 48),
 
-                  // 5. Resend Code Block
+                  // Resend Code Block
                   const Text(
-                    "Didn't you receive any code?", // Fixed design spelling typo (Didn,t -> Didn't)
+                    "Didn't you receive any code?", 
                     style: TextStyle(
                       fontSize: 15,
                       color: Color(0xFF64748B),
@@ -186,7 +178,7 @@ class OtpVerificationScreen extends StatelessWidget {
                       'Resend New Code',
                       style: TextStyle(
                         fontSize: 16,
-                        color: Color(0xFF0096A5), // Teal link color
+                        color: Color(0xFF0096A5),
                         fontWeight: FontWeight.bold,
                         decoration: TextDecoration.underline,
                       ),

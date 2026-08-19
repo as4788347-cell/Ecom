@@ -5,13 +5,14 @@ import 'otp_verification_screen.dart';
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
 
-  Widget _buildTextField(String hintText) {
+  Widget _buildTextField(String hintText, {bool isPassword = false}) {
     return TextFormField(
+      obscureText: isPassword,
       style: const TextStyle(color: Color(0xFF1E293B), fontSize: 16),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
-        fillColor: const Color(0xFFDDE2E7), // Light grey fill as in design
+        fillColor: const Color(0xFFDDE2E7), // Light grey fill matching design
         filled: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         border: OutlineInputBorder(
@@ -107,9 +108,9 @@ class RegisterScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -121,7 +122,7 @@ class RegisterScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 1. Custom Back Button Row
+                  // Back Arrow Button
                   Row(
                     children: [
                       GestureDetector(
@@ -137,13 +138,13 @@ class RegisterScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 40),
 
-                  // 2. Title Section
+                  // Title Section
                   Center(
                     child: Column(
-                      children: [
-                        const Text(
+                      children: const [
+                        Text(
                           'Hello!',
                           style: TextStyle(
                             fontSize: 32,
@@ -152,9 +153,9 @@ class RegisterScreen extends StatelessWidget {
                             letterSpacing: 0.5,
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Create your account to get started',
+                        SizedBox(height: 8),
+                        Text(
+                          'Create your account first',
                           style: TextStyle(
                             fontSize: 16,
                             color: Color(0xFF64748B),
@@ -163,32 +164,17 @@ class RegisterScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 48),
+
+                  // Form Fields
+                  _buildTextField('Username'),
+                  const SizedBox(height: 16),
+                  _buildTextField('Email Address'),
+                  const SizedBox(height: 16),
+                  _buildTextField('Password', isPassword: true),
                   const SizedBox(height: 32),
 
-                  // 3. Registration Form Fields
-                  // Side-by-side First Name and Middle Name
-                  Row(
-                    children: [
-                      Expanded(child: _buildTextField('First Name')),
-                      const SizedBox(width: 16),
-                      Expanded(child: _buildTextField('Middle Name')),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  
-                  // Last Name
-                  _buildTextField('Last Name'),
-                  const SizedBox(height: 16),
-                  
-                  // Mobile Number
-                  _buildTextField('Mobile Number'),
-                  const SizedBox(height: 16),
-                  
-                  // Email Address
-                  _buildTextField('Email Address'),
-                  const SizedBox(height: 24),
-
-                  // 4. Primary Sign In Button
+                  // Primary Register/Sign In Button
                   GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -202,11 +188,11 @@ class RegisterScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B), // Navy/Slate color
+                        color: const Color(0xFF1E293B),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x4D1E293B), // Drop shadow
+                            color: Color(0x4D1E293B),
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),
@@ -214,7 +200,7 @@ class RegisterScreen extends StatelessWidget {
                       ),
                       child: const Center(
                         child: Text(
-                          'Sign in',
+                          'Sign in', // Text matches the button on design
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -225,9 +211,9 @@ class RegisterScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
 
-                  // 5. "Or" Separator
+                  // "Or" Separator
                   const Center(
                     child: Text(
                       'Or',
@@ -238,9 +224,9 @@ class RegisterScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
 
-                  // 6. Social Buttons (Apple, Google, Facebook)
+                  // Social Buttons
                   _buildSocialButton(
                     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
                     text: 'Sign in with Apple',
@@ -257,7 +243,7 @@ class RegisterScreen extends StatelessWidget {
                   
                   _buildSocialButton(
                     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/1024px-Facebook_Logo_%282019%29.png',
-                    text: 'Sign in with Facebook', // Corrected from design "Google" to "Facebook"
+                    text: 'Sign in with Facebook',
                     onTap: () {},
                   ),
                   const SizedBox(height: 16),

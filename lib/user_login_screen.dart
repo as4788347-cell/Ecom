@@ -11,36 +11,31 @@ class UserLoginScreen extends StatefulWidget {
 }
 
 class _UserLoginScreenState extends State<UserLoginScreen> {
-  bool _isObscured = true; // State to handle password visibility toggle
+  bool _isObscured = true;
 
-  Widget _buildTextField({required String hintText, bool isPassword = false}) {
+  Widget _buildTextField({
+    required String hintText,
+    bool isPassword = false,
+  }) {
     return TextFormField(
       obscureText: isPassword ? _isObscured : false,
       style: const TextStyle(color: Color(0xFF1E293B), fontSize: 16),
-      keyboardType: isPassword
-          ? TextInputType.text
-          : TextInputType.emailAddress,
+      keyboardType: isPassword ? TextInputType.text : TextInputType.emailAddress,
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
-        fillColor: const Color(0xFFDDE2E7), // Light grey fill matching design
+        fillColor: const Color(0xFFDDE2E7),
         filled: true,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 16,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         suffixIcon: isPassword
             ? IconButton(
                 icon: Icon(
-                  _isObscured
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+                  _isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                   color: const Color(0xFF64748B),
                 ),
                 onPressed: () {
                   setState(() {
-                    _isObscured =
-                        !_isObscured; // Toggles password visibility state
+                    _isObscured = !_isObscured;
                   });
                 },
               )
@@ -89,15 +84,11 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
                       logoUrl,
                       height: 24,
                       width: 24,
-                      placeholderBuilder: (BuildContext context) =>
-                          const SizedBox(
-                            height: 24,
-                            width: 24,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Color(0xFF1E293B),
-                            ),
-                          ),
+                      placeholderBuilder: (BuildContext context) => const SizedBox(
+                        height: 24,
+                        width: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1E293B)),
+                      ),
                     )
                   : Image.network(
                       logoUrl,
@@ -108,18 +99,11 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
                         return const SizedBox(
                           height: 24,
                           width: 24,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Color(0xFF1E293B),
-                          ),
+                          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1E293B)),
                         );
                       },
                       errorBuilder: (context, error, stackTrace) {
-                        return const Icon(
-                          Icons.login,
-                          size: 24,
-                          color: Color(0xFF1E293B),
-                        );
+                        return const Icon(Icons.login, size: 24, color: Color(0xFF1E293B));
                       },
                     ),
             ),
@@ -149,9 +133,9 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -159,10 +143,7 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 16.0,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -187,8 +168,8 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
                   // Title Section
                   Center(
                     child: Column(
-                      children: [
-                        const Text(
+                      children: const [
+                        Text(
                           'User',
                           style: TextStyle(
                             fontSize: 32,
@@ -197,8 +178,8 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
                             letterSpacing: 0.5,
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        const Text(
+                        SizedBox(height: 8),
+                        Text(
                           'Enter username and password',
                           style: TextStyle(
                             fontSize: 16,
@@ -254,11 +235,11 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
                       width: double.infinity,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B), // Navy slate color
+                        color: const Color(0xFF1E293B),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x4D1E293B), // Drop shadow
+                            color: Color(0x4D1E293B),
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),
@@ -294,24 +275,21 @@ class _UserLoginScreenState extends State<UserLoginScreen> {
 
                   // Social Buttons
                   _buildSocialButton(
-                    logoUrl:
-                        'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
+                    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
                     text: 'Sign in with Apple',
                     onTap: () {},
                   ),
                   const SizedBox(height: 12),
-
+                  
                   _buildSocialButton(
-                    logoUrl:
-                        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1024px-Google_%22G%22_logo.svg.png',
+                    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1024px-Google_%22G%22_logo.svg.png',
                     text: 'Sign in with Google',
                     onTap: () {},
                   ),
                   const SizedBox(height: 12),
-
+                  
                   _buildSocialButton(
-                    logoUrl:
-                        'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/1024px-Facebook_Logo_%282019%29.png',
+                    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/1024px-Facebook_Logo_%282019%29.png',
                     text: 'Sign in with Facebook',
                     onTap: () {},
                   ),

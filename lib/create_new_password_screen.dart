@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 
-// git checking ui for branch
 class CreateNewPasswordScreen extends StatefulWidget {
   const CreateNewPasswordScreen({super.key});
 
   @override
-  State<CreateNewPasswordScreen> createState() =>
-      _CreateNewPasswordScreenState();
+  State<CreateNewPasswordScreen> createState() => _CreateNewPasswordScreenState();
 }
 
 class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
-  bool _isPasswordObscured = true; // State for first password visibility
-  bool _isConfirmObscured = true; // State for second password visibility
+  bool _isPasswordObscured = true;
+  bool _isConfirmObscured = true;
 
   Widget _buildTextField({
     required String hintText,
@@ -25,17 +23,12 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
-        fillColor: const Color(0xFFDDE2E7), // Light grey fill matching design
+        fillColor: const Color(0xFFDDE2E7),
         filled: true,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 16,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         suffixIcon: IconButton(
           icon: Icon(
-            isObscured
-                ? Icons.visibility_outlined
-                : Icons.visibility_off_outlined,
+            isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
             color: const Color(0xFF64748B),
           ),
           onPressed: onToggleVisibility,
@@ -67,9 +60,9 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -77,14 +70,11 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 16.0,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Back Arrow Button (Adding a custom back arrow for navigation convenience)
+                  // Back Arrow Button
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -103,23 +93,23 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                   const SizedBox(height: 40),
 
-                  // 1. Center Fingerprint Circular Icon
+                  // Center Fingerprint Circular Icon
                   Container(
                     width: 100,
                     height: 100,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF7CCCD1), // Soft teal circle background
+                      color: Color(0xFF7CCCD1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
-                      Icons.fingerprint_rounded, // Fingerprint scanner icon
+                      Icons.fingerprint_rounded,
                       size: 54,
-                      color: Color(0xFF1E293B), // Dark navy icon color
+                      color: Color(0xFF1E293B),
                     ),
                   ),
                   const SizedBox(height: 32),
 
-                  // 2. Title Section
+                  // Title Section
                   const Text(
                     'Create New Password',
                     style: TextStyle(
@@ -144,7 +134,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                   const SizedBox(height: 48),
 
-                  // 3. Form Input Fields (New Password & Confirm Password)
+                  // Form Input Fields
                   _buildTextField(
                     hintText: 'New Password',
                     isObscured: _isPasswordObscured,
@@ -155,7 +145,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                     },
                   ),
                   const SizedBox(height: 16),
-
+                  
                   _buildTextField(
                     hintText: 'Re-enter New Password',
                     isObscured: _isConfirmObscured,
@@ -167,7 +157,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                   const SizedBox(height: 40),
 
-                  // 4. Main "Get Started" Action Button
+                  // Main "Get Started" Action Button
                   GestureDetector(
                     onTap: () {
                       Navigator.pushAndRemoveUntil(
@@ -182,11 +172,11 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                       width: double.infinity,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B), // Navy/Slate Blue
+                        color: const Color(0xFF1E293B),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x4D1E293B), // Drop shadow
+                            color: Color(0x4D1E293B),
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),

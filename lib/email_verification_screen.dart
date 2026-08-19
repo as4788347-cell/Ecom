@@ -4,11 +4,7 @@ import 'create_new_password_screen.dart';
 class EmailVerificationScreen extends StatelessWidget {
   const EmailVerificationScreen({super.key});
 
-  Widget _buildOtpBox(
-    BuildContext context, {
-    required bool isFirst,
-    required bool isLast,
-  }) {
+  Widget _buildOtpBox(BuildContext context, {required bool isFirst, required bool isLast}) {
     return SizedBox(
       width: 60,
       height: 60,
@@ -25,8 +21,8 @@ class EmailVerificationScreen extends StatelessWidget {
         textAlign: TextAlign.center,
         maxLength: 1,
         style: const TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
+          fontSize: 22, 
+          fontWeight: FontWeight.bold, 
           color: Color(0xFF1E293B),
         ),
         decoration: InputDecoration(
@@ -61,9 +57,9 @@ class EmailVerificationScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green top
-              Color(0xFFFFFFFF), // White middle
-              Color(0xFFD1ECE6), // Soft mint bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -71,10 +67,7 @@ class EmailVerificationScreen extends StatelessWidget {
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24.0,
-                vertical: 16.0,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [

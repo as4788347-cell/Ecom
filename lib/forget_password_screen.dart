@@ -12,7 +12,7 @@ class ForgetPasswordScreen extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
-        fillColor: const Color(0xFFDDE2E7), // Light grey fill matching design
+        fillColor: const Color(0xFFDDE2E7),
         filled: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         border: OutlineInputBorder(
@@ -108,9 +108,9 @@ class ForgetPasswordScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -122,7 +122,7 @@ class ForgetPasswordScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Back Arrow Button (Adding a custom back arrow for navigation convenience)
+                  // Back Arrow Button
                   Row(
                     children: [
                       GestureDetector(
@@ -143,8 +143,8 @@ class ForgetPasswordScreen extends StatelessWidget {
                   // Title Section
                   Center(
                     child: Column(
-                      children: [
-                        const Text(
+                      children: const [
+                        Text(
                           'Forget Password',
                           style: TextStyle(
                             fontSize: 32,
@@ -153,8 +153,8 @@ class ForgetPasswordScreen extends StatelessWidget {
                             letterSpacing: 0.5,
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        const Text(
+                        SizedBox(height: 8),
+                        Text(
                           'Enter your email address to get verification code',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -185,11 +185,11 @@ class ForgetPasswordScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B), // Navy slate color
+                        color: const Color(0xFF1E293B),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x4D1E293B), // Drop shadow
+                            color: Color(0x4D1E293B),
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),
@@ -223,7 +223,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
 
-                  // Social Buttons (Apple, Google, Facebook)
+                  // Social Buttons
                   _buildSocialButton(
                     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
                     text: 'Sign in with Apple',

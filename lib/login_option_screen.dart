@@ -14,36 +14,42 @@ class LoginOptionScreen extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        height: 60,
+        height: 56,
         decoration: BoxDecoration(
-          color: const Color(0xFF1E293B), // Navy Slate Color
+          color: Colors.white,
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x4D1E293B), // Drop Shadow
-              blurRadius: 12,
-              offset: Offset(0, 6),
+              color: Color(0x05000000),
+              blurRadius: 10,
+              offset: Offset(0, 4),
             ),
           ],
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Row(
-          children: [
-            Icon(leftIcon, color: Colors.white, size: 26),
-            Expanded(
-              child: Text(
-                text,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.5,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              Icon(leftIcon, size: 24, color: const Color(0xFF1E293B)),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  text,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1E293B),
+                  ),
                 ),
               ),
-            ),
-            const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
-          ],
+              const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: Color(0xFF64748B),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -60,89 +66,60 @@ class LoginOptionScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24.0,
-              vertical: 16.0,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 1. Back Arrow Button
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        child: const Icon(
-                          Icons.arrow_back_ios_new,
-                          color: Color(0xFF1E293B),
-                          size: 24,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
                 const Spacer(flex: 3),
 
-                // 2. Center Checkmark Circular Icon
-                Center(
-                  child: Container(
-                    width: 100,
-                    height: 100,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF7CCCD1), // Soft teal circle background
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.check,
-                      size: 50,
-                      color: Color(0xFF1E293B), // Bold navy checkmark icon
-                    ),
+                // Center Circle Badge Checkmark Icon
+                Container(
+                  width: 100,
+                  height: 100,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF7CCCD1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 54,
+                    color: Color(0xFF1E293B),
                   ),
                 ),
-
                 const SizedBox(height: 32),
 
-                // 3. Title Section
-                Center(
-                  child: Column(
-                    children: [
-                      const Text(
-                        'Login!',
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E293B),
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Select your login option',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Color(0xFF64748B),
-                        ),
-                      ),
-                    ],
+                // Welcome / Info Title Text
+                const Text(
+                  'Select Login Option',
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1E293B),
+                    letterSpacing: 0.5,
                   ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Choose how you want to proceed into the app',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF64748B),
+                  ),
+                  textAlign: TextAlign.center,
                 ),
 
                 const Spacer(flex: 2),
 
-                // 4. Login Options Buttons (Mobile & Email)
+                // 1. Mobile Number Login Button
                 _buildLoginOptionButton(
-                  leftIcon: Icons.smartphone_outlined,
+                  leftIcon: Icons.phone_android_outlined,
                   text: 'Mobile Number',
                   onTap: () {
                     Navigator.push(
@@ -156,6 +133,7 @@ class LoginOptionScreen extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
+                // 2. Email Address Login Button
                 _buildLoginOptionButton(
                   leftIcon: Icons.mail_outline,
                   text: 'Email Address',

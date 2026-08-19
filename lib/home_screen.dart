@@ -1,128 +1,156 @@
 import 'package:flutter/material.dart';
+import 'account_.dart';
+import 'cart_screen.dart';
+import 'product_detail_screen.dart';
+import 'product_catalog.dart';
+import 'search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  Widget _buildCategoryCard({required IconData icon, required String label}) {
-    return Container(
-      width: 76,
-      height: 80,
-      margin: const EdgeInsets.only(right: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 28, color: const Color(0xFF1E293B)),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF64748B),
-            ),
+  Widget _buildCategoryCard({required BuildContext context, required IconData icon, required String label}) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => SearchScreen(initialQuery: label),
           ),
-        ],
+        );
+      },
+      child: Container(
+        width: 76,
+        height: 80,
+        margin: const EdgeInsets.only(right: 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 28, color: const Color(0xFF1E293B)),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF64748B),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildProductCard({
-    required String imageUrl,
-    required String name,
-    required String rating,
-    required String price,
+    required BuildContext context,
+    required Product product,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x05000000),
-            blurRadius: 10,
-            offset: Offset(0, 4),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ProductDetailScreen(
+              productName: product.name,
+              rating: product.rating,
+              price: product.price,
+              imageUrl: product.imageUrl,
+            ),
           ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Product Image Container
-          Expanded(
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-              child: Image.network(
-                imageUrl,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const Center(
-                    child: SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0096A5)),
-                    ),
-                  );
-                },
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: const Color(0xFFF1F5F9),
-                    child: const Icon(Icons.broken_image_outlined, size: 32, color: Color(0xFF94A3B8)),
-                  );
-                },
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x05000000),
+              blurRadius: 10,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Product Image Container
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                child: Image.network(
+                  product.imageUrl,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return const Center(
+                      child: SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0096A5)),
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: const Color(0xFFF1F5F9),
+                      child: const Icon(Icons.broken_image_outlined, size: 32, color: Color(0xFF94A3B8)),
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-          
-          // Product Details
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E293B),
+            
+            // Product Details
+            Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    product.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF1E293B),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      rating,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFF64748B),
-                        fontWeight: FontWeight.w500,
+                  const SizedBox(height: 4),
+                  
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        product.rating,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF64748B),
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                    Text(
-                      price,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF1E293B),
+                      Text(
+                        '₹ ${product.price.toInt()}',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF1E293B),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -134,7 +162,7 @@ class HomeScreen extends StatelessWidget {
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
-          color: Color(0xFFE6F2EF), // Light mint base background
+          color: Color(0xFFE6F2EF),
         ),
         child: SafeArea(
           child: Column(
@@ -150,7 +178,7 @@ class HomeScreen extends StatelessWidget {
                       'Fashion',
                       style: TextStyle(
                         fontSize: 26,
-                        fontFamily: 'serif', // Elegant cursive/serif look
+                        fontFamily: 'serif',
                         fontWeight: FontWeight.bold,
                         fontStyle: FontStyle.italic,
                         color: Color(0xFF1E293B),
@@ -162,8 +190,12 @@ class HomeScreen extends StatelessWidget {
                         const SizedBox(width: 16),
                         GestureDetector(
                           onTap: () {
-                            // Go back to Splash/Start for testing
-                            Navigator.pushReplacementNamed(context, '/');
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const CartScreen(),
+                              ),
+                            );
                           },
                           child: const Icon(Icons.shopping_bag_outlined, size: 28, color: Color(0xFF1E293B)),
                         ),
@@ -187,7 +219,7 @@ class HomeScreen extends StatelessWidget {
                           width: double.infinity,
                           height: 156,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF182232), // Dark Navy Banner color
+                            color: const Color(0xFF182232),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Stack(
@@ -235,7 +267,7 @@ class HomeScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              // Stylish Fashion Model Image Positioning on Right Side
+                              // Image Positioning
                               Positioned(
                                 right: 0,
                                 bottom: 0,
@@ -266,11 +298,11 @@ class HomeScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 20.0, right: 8.0),
                         child: Row(
                           children: [
-                            _buildCategoryCard(icon: Icons.checkroom_outlined, label: 'Shirt'),
-                            _buildCategoryCard(icon: Icons.style_outlined, label: 'Hoodie'),
-                            _buildCategoryCard(icon: Icons.dry_cleaning_outlined, label: 'Pant'),
-                            _buildCategoryCard(icon: Icons.layers_outlined, label: 'Sweater'),
-                            _buildCategoryCard(icon: Icons.shopping_basket_outlined, label: 'Shoes'),
+                            _buildCategoryCard(context: context, icon: Icons.checkroom_outlined, label: 'Shirt'),
+                            _buildCategoryCard(context: context, icon: Icons.style_outlined, label: 'Hoodie'),
+                            _buildCategoryCard(context: context, icon: Icons.dry_cleaning_outlined, label: 'Pant'),
+                            _buildCategoryCard(context: context, icon: Icons.layers_outlined, label: 'Sweater'),
+                            _buildCategoryCard(context: context, icon: Icons.shopping_basket_outlined, label: 'Shoes'),
                           ],
                         ),
                       ),
@@ -311,32 +343,12 @@ class HomeScreen extends StatelessWidget {
                           crossAxisSpacing: 16,
                           mainAxisSpacing: 16,
                           childAspectRatio: 0.72,
-                          children: [
-                            _buildProductCard(
-                              imageUrl: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=300&auto=format&fit=crop',
-                              name: 'Crated hay t-shirt',
-                              rating: '4.5(Reviews)',
-                              price: '₹ 320',
-                            ),
-                            _buildProductCard(
-                              imageUrl: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=300&auto=format&fit=crop',
-                              name: "White Men's Hoodies",
-                              rating: '4.5(Reviews)',
-                              price: '₹ 320',
-                            ),
-                            _buildProductCard(
-                              imageUrl: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=300&auto=format&fit=crop',
-                              name: 'Crated hay t-shirt',
-                              rating: '4.5(Reviews)',
-                              price: '₹ 320',
-                            ),
-                            _buildProductCard(
-                              imageUrl: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?q=80&w=300&auto=format&fit=crop',
-                              name: 'Blue Jeans Jacket',
-                              rating: '4.5(Reviews)',
-                              price: '₹ 550',
-                            ),
-                          ],
+                          children: mockProducts.take(4).map((product) {
+                            return _buildProductCard(
+                              context: context,
+                              product: product,
+                            );
+                          }).toList(),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -349,12 +361,12 @@ class HomeScreen extends StatelessWidget {
               Container(
                 width: double.infinity,
                 height: 70,
-                color: const Color(0xFF182232), // Dark Navy Nav color
+                color: const Color(0xFF182232),
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Home (Selected) Tab
+                    // Home Tab
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
@@ -376,10 +388,30 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Icon(Icons.search, color: Color(0xFF64748B), size: 26),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SearchScreen(),
+                          ),
+                        );
+                      },
+                      child: const Icon(Icons.search, color: Color(0xFF64748B), size: 26),
+                    ),
                     const Icon(Icons.chat_bubble_outline, color: Color(0xFF64748B), size: 26),
                     const Icon(Icons.favorite_border, color: Color(0xFF64748B), size: 26),
-                    const Icon(Icons.person_outline, color: Color(0xFF64748B), size: 26),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AccountScreen(),
+                          ),
+                        );
+                      },
+                      child: const Icon(Icons.person_outline, color: Color(0xFF64748B), size: 26),
+                    ),
                   ],
                 ),
               ),

@@ -12,7 +12,7 @@ class MobileLoginScreen extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
-        fillColor: const Color(0xFFDDE2E7), // Light grey fill as in design
+        fillColor: const Color(0xFFDDE2E7), // Light grey fill matching design
         filled: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         border: OutlineInputBorder(
@@ -108,9 +108,9 @@ class MobileLoginScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE8F6F3), // Light mint green at the top
-              Color(0xFFFFFFFF), // White in the middle
-              Color(0xFFD1ECE6), // Soft mint green at the bottom
+              Color(0xFFE8F6F3),
+              Color(0xFFFFFFFF),
+              Color(0xFFD1ECE6),
             ],
           ),
         ),
@@ -122,7 +122,7 @@ class MobileLoginScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 1. Custom Back Button Row
+                  // Back Arrow Button
                   Row(
                     children: [
                       GestureDetector(
@@ -140,11 +140,11 @@ class MobileLoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 40),
 
-                  // 2. Title Section
+                  // Title Section
                   Center(
                     child: Column(
-                      children: [
-                        const Text(
+                      children: const [
+                        Text(
                           'Sign in',
                           style: TextStyle(
                             fontSize: 32,
@@ -153,8 +153,8 @@ class MobileLoginScreen extends StatelessWidget {
                             letterSpacing: 0.5,
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        const Text(
+                        SizedBox(height: 8),
+                        Text(
                           'Enter your mobile number to get OTP',
                           style: TextStyle(
                             fontSize: 16,
@@ -166,11 +166,11 @@ class MobileLoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 48),
 
-                  // 3. Mobile Input Field
+                  // Mobile Input Field
                   _buildTextField('Enter Mobile Number'),
                   const SizedBox(height: 32),
 
-                  // 4. Primary Sign In Button
+                  // Primary Sign In Button
                   GestureDetector(
                     onTap: () {
                       Navigator.push(
@@ -184,11 +184,11 @@ class MobileLoginScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B), // Navy/Slate color
+                        color: const Color(0xFF1E293B),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: const [
                           BoxShadow(
-                            color: Color(0x4D1E293B), // Drop shadow
+                            color: Color(0x4D1E293B),
                             blurRadius: 12,
                             offset: Offset(0, 6),
                           ),
@@ -209,7 +209,7 @@ class MobileLoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
 
-                  // 5. "Or" Separator
+                  // "Or" Separator
                   const Center(
                     child: Text(
                       'Or',
@@ -222,7 +222,7 @@ class MobileLoginScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
 
-                  // 6. Social Buttons (Apple, Google, Facebook)
+                  // Social Buttons
                   _buildSocialButton(
                     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
                     text: 'Sign in with Apple',
@@ -239,7 +239,7 @@ class MobileLoginScreen extends StatelessWidget {
                   
                   _buildSocialButton(
                     logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/1024px-Facebook_Logo_%282019%29.png',
-                    text: 'Sign in with Facebook', // Corrected from design "Google" to "Facebook"
+                    text: 'Sign in with Facebook',
                     onTap: () {},
                   ),
                   const SizedBox(height: 16),
