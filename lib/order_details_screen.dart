@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'cart_screen.dart';
 import 'home_screen.dart';
+import 'order_tracking_screen.dart';
 
 /// Order Details Screen displaying placed order confirmation, product information,
 /// shipping/delivery address, and cancel order action.
@@ -436,33 +437,43 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           const SizedBox(height: 16),
 
           // Estimated Delivery Row
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.deliveryDate,
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF182232),
+          InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const OrderTrackingScreen(),
+                ),
+              );
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.deliveryDate,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF182232),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    'Estimated delivery',
-                    style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
-                  ),
-                ],
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: Color(0xFF182232),
-                size: 26,
-              ),
-            ],
+                    const SizedBox(height: 2),
+                    const Text(
+                      'Estimated delivery',
+                      style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
+                    ),
+                  ],
+                ),
+                const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Color(0xFF182232),
+                  size: 26,
+                ),
+              ],
+            ),
           ),
         ],
       ),

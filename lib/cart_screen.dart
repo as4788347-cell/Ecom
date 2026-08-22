@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
-import 'order_details_screen.dart';
+import 'delivery_address_screen.dart';
 
 /// Cart / Bag Screen displaying added items, price summary, and checkout button.
 class CartScreen extends StatefulWidget {
@@ -72,11 +72,14 @@ class _CartScreenState extends State<CartScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => OrderDetailsScreen(
+        builder: (context) => DeliveryAddressScreen(
+          itemsPrice: _itemTotal,
+          deliveryFee: _deliveryFee,
+          grandTotal: _grandTotal,
           productName: widget.productName,
-          price: widget.productPrice,
           quantity: _quantity,
           selectedSize: widget.selectedSize,
+          selectedColor: widget.selectedColor,
           imageAsset: widget.imageAsset,
           imageUrl: widget.imageUrl,
         ),
