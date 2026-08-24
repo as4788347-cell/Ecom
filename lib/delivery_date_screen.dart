@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'cart_screen.dart';
+import 'delivery_address_screen.dart';
 
 /// Delivery Date & Pincode Check Screen
 /// Displays estimated delivery check, dispatch timeline, and shopping feature badges.
@@ -85,14 +85,20 @@ class _DeliveryDateScreenState extends State<DeliveryDateScreen> {
     }
   }
 
-  void _navigateToCart() {
+  void _navigateToAddress() {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final itemsPrice = widget.price * widget.quantity;
+    final deliveryFee = 40.0;
+    final grandTotal = itemsPrice + deliveryFee - 30.0;
+
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => CartScreen(
+        builder: (context) => DeliveryAddressScreen(
+          itemsPrice: itemsPrice,
+          deliveryFee: deliveryFee,
+          grandTotal: grandTotal,
           productName: widget.productName,
-          productPrice: widget.price,
           quantity: widget.quantity,
           selectedSize: widget.selectedSize,
           selectedColor: widget.selectedColor,
@@ -101,6 +107,10 @@ class _DeliveryDateScreenState extends State<DeliveryDateScreen> {
         ),
       ),
     );
+  }
+
+  void _navigateToCart() {
+    _navigateToAddress();
   }
 
   @override
@@ -489,46 +499,9 @@ class _DeliveryDateScreenState extends State<DeliveryDateScreen> {
             ),
           ),
 
-          // Add To Cart Button
+          // Add To Cart / Proceed Button
           GestureDetector(
-            onTap: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  margin: const EdgeInsets.only(bottom: 85, left: 24, right: 24),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  content: Row(
-                    children: [
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: Color(0xFF0096A5),
-                        size: 18,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Added ${widget.quantity} x ${widget.productName} to cart!',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  action: SnackBarAction(
-                    label: 'VIEW CART',
-                    textColor: const Color(0xFF7CCCD1),
-                    onPressed: _navigateToCart,
-                  ),
-                  backgroundColor: const Color(0xFF182232),
-                  duration: const Duration(milliseconds: 2000),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
+            onTap: _navigateToAddress,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               decoration: BoxDecoration(

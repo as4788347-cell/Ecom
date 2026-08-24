@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'cart_screen.dart';
+import 'delivery_date_screen.dart';
 import 'order_details_screen.dart';
 
 /// Data model representing an address in the payment flow.
@@ -209,7 +209,9 @@ class PaymentDetailsScreen extends StatelessWidget {
                 () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const CartScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const DeliveryDateScreen(),
+                    ),
                   );
                 },
             splashRadius: 24,

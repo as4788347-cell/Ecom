@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'account_.dart';
-import 'cart_screen.dart';
+import 'delivery_date_screen.dart';
 import 'product_detail_screen.dart';
 import 'product_catalog.dart';
 import 'search_screen.dart';
+import 'sidebar_drawer.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  Widget _buildCategoryCard({required BuildContext context, required IconData icon, required String label}) {
+  Widget _buildCategoryCard({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+  }) {
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -82,7 +87,9 @@ class HomeScreen extends StatelessWidget {
             // Product Image Container
             Expanded(
               child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(16),
+                ),
                 child: Image.network(
                   product.imageUrl,
                   width: double.infinity,
@@ -93,20 +100,27 @@ class HomeScreen extends StatelessWidget {
                       child: SizedBox(
                         width: 24,
                         height: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0096A5)),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Color(0xFF0096A5),
+                        ),
                       ),
                     );
                   },
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
                       color: const Color(0xFFF1F5F9),
-                      child: const Icon(Icons.broken_image_outlined, size: 32, color: Color(0xFF94A3B8)),
+                      child: const Icon(
+                        Icons.broken_image_outlined,
+                        size: 32,
+                        color: Color(0xFF94A3B8),
+                      ),
                     );
                   },
                 ),
               ),
             ),
-            
+
             // Product Details
             Padding(
               padding: const EdgeInsets.all(10.0),
@@ -124,7 +138,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -158,22 +172,29 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const AppDrawer(),
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          color: Color(0xFFE6F2EF),
-        ),
+        decoration: const BoxDecoration(color: Color(0xFFE6F2EF)),
         child: SafeArea(
           child: Column(
             children: [
               // 1. Top Custom App Bar
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20.0,
+                  vertical: 12.0,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Icon(Icons.menu, size: 28, color: Color(0xFF1E293B)),
+                    Builder(
+                      builder: (scaffoldCtx) => GestureDetector(
+                        onTap: () => Scaffold.of(scaffoldCtx).openDrawer(),
+                        child: const Icon(Icons.menu, size: 28, color: Color(0xFF1E293B)),
+                      ),
+                    ),
                     const Text(
                       'Fashion',
                       style: TextStyle(
@@ -186,18 +207,27 @@ class HomeScreen extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        const Icon(Icons.notifications_none_outlined, size: 28, color: Color(0xFF1E293B)),
+                        const Icon(
+                          Icons.notifications_none_outlined,
+                          size: 28,
+                          color: Color(0xFF1E293B),
+                        ),
                         const SizedBox(width: 16),
                         GestureDetector(
                           onTap: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const CartScreen(),
+                                builder: (context) =>
+                                    const DeliveryDateScreen(),
                               ),
                             );
                           },
-                          child: const Icon(Icons.shopping_bag_outlined, size: 28, color: Color(0xFF1E293B)),
+                          child: const Icon(
+                            Icons.shopping_bag_outlined,
+                            size: 28,
+                            color: Color(0xFF1E293B),
+                          ),
                         ),
                       ],
                     ),
@@ -214,7 +244,10 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       // 2. Promotional Banner
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0,
+                          vertical: 12.0,
+                        ),
                         child: Container(
                           width: double.infinity,
                           height: 156,
@@ -250,7 +283,10 @@ class HomeScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 14),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 18,
+                                        vertical: 8,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(8),
@@ -281,7 +317,9 @@ class HomeScreen extends StatelessWidget {
                                     'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=400&auto=format&fit=crop',
                                     fit: BoxFit.cover,
                                     width: 170,
-                                    errorBuilder: (context, error, stackTrace) => const SizedBox(),
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            const SizedBox(),
                                   ),
                                 ),
                               ),
@@ -298,18 +336,43 @@ class HomeScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 20.0, right: 8.0),
                         child: Row(
                           children: [
-                            _buildCategoryCard(context: context, icon: Icons.checkroom_outlined, label: 'Shirt'),
-                            _buildCategoryCard(context: context, icon: Icons.style_outlined, label: 'Hoodie'),
-                            _buildCategoryCard(context: context, icon: Icons.dry_cleaning_outlined, label: 'Pant'),
-                            _buildCategoryCard(context: context, icon: Icons.layers_outlined, label: 'Sweater'),
-                            _buildCategoryCard(context: context, icon: Icons.shopping_basket_outlined, label: 'Shoes'),
+                            _buildCategoryCard(
+                              context: context,
+                              icon: Icons.checkroom_outlined,
+                              label: 'Shirt',
+                            ),
+                            _buildCategoryCard(
+                              context: context,
+                              icon: Icons.style_outlined,
+                              label: 'Hoodie',
+                            ),
+                            _buildCategoryCard(
+                              context: context,
+                              icon: Icons.dry_cleaning_outlined,
+                              label: 'Pant',
+                            ),
+                            _buildCategoryCard(
+                              context: context,
+                              icon: Icons.layers_outlined,
+                              label: 'Sweater',
+                            ),
+                            _buildCategoryCard(
+                              context: context,
+                              icon: Icons.shopping_basket_outlined,
+                              label: 'Shoes',
+                            ),
                           ],
                         ),
                       ),
 
                       // 4. Products Grid Section ("Top Product")
                       Padding(
-                        padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 24.0, bottom: 12.0),
+                        padding: const EdgeInsets.only(
+                          left: 20.0,
+                          right: 20.0,
+                          top: 24.0,
+                          bottom: 12.0,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: const [
@@ -368,14 +431,21 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     // Home Tab
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0x14FFFFFF),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
                         children: const [
-                          Icon(Icons.home_filled, color: Colors.white, size: 24),
+                          Icon(
+                            Icons.home_filled,
+                            color: Colors.white,
+                            size: 24,
+                          ),
                           SizedBox(width: 6),
                           Text(
                             'Home',
@@ -397,10 +467,22 @@ class HomeScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      child: const Icon(Icons.search, color: Color(0xFF64748B), size: 26),
+                      child: const Icon(
+                        Icons.search,
+                        color: Color(0xFF64748B),
+                        size: 26,
+                      ),
                     ),
-                    const Icon(Icons.chat_bubble_outline, color: Color(0xFF64748B), size: 26),
-                    const Icon(Icons.favorite_border, color: Color(0xFF64748B), size: 26),
+                    const Icon(
+                      Icons.chat_bubble_outline,
+                      color: Color(0xFF64748B),
+                      size: 26,
+                    ),
+                    const Icon(
+                      Icons.favorite_border,
+                      color: Color(0xFF64748B),
+                      size: 26,
+                    ),
                     GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -410,7 +492,11 @@ class HomeScreen extends StatelessWidget {
                           ),
                         );
                       },
-                      child: const Icon(Icons.person_outline, color: Color(0xFF64748B), size: 26),
+                      child: const Icon(
+                        Icons.person_outline,
+                        color: Color(0xFF64748B),
+                        size: 26,
+                      ),
                     ),
                   ],
                 ),

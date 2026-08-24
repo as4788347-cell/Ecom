@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'otp_verification_screen.dart';
 
 class MobileLoginScreen extends StatelessWidget {
@@ -32,12 +31,11 @@ class MobileLoginScreen extends StatelessWidget {
   }
 
   Widget _buildSocialButton({
-    required String logoUrl,
+    required IconData icon,
+    required Color iconColor,
     required String text,
     required VoidCallback onTap,
   }) {
-    final bool isSvg = logoUrl.toLowerCase().endsWith('.svg');
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -51,37 +49,7 @@ class MobileLoginScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              height: 24,
-              width: 24,
-              child: isSvg
-                  ? SvgPicture.network(
-                      logoUrl,
-                      height: 24,
-                      width: 24,
-                      placeholderBuilder: (BuildContext context) => const SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1E293B)),
-                      ),
-                    )
-                  : Image.network(
-                      logoUrl,
-                      height: 24,
-                      width: 24,
-                      loadingBuilder: (context, child, progress) {
-                        if (progress == null) return child;
-                        return const SizedBox(
-                          height: 24,
-                          width: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1E293B)),
-                        );
-                      },
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Icon(Icons.login, size: 24, color: Color(0xFF1E293B));
-                      },
-                    ),
-            ),
+            Icon(icon, size: 24, color: iconColor),
             const SizedBox(width: 12),
             Text(
               text,
@@ -224,21 +192,24 @@ class MobileLoginScreen extends StatelessWidget {
 
                   // Social Buttons
                   _buildSocialButton(
-                    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg',
+                    icon: Icons.apple,
+                    iconColor: const Color(0xFF1E293B),
                     text: 'Sign in with Apple',
                     onTap: () {},
                   ),
                   const SizedBox(height: 12),
                   
                   _buildSocialButton(
-                    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1024px-Google_%22G%22_logo.svg.png',
+                    icon: Icons.g_mobiledata_rounded,
+                    iconColor: const Color(0xFFEA4335),
                     text: 'Sign in with Google',
                     onTap: () {},
                   ),
                   const SizedBox(height: 12),
                   
                   _buildSocialButton(
-                    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Facebook_Logo_%282019%29.png/1024px-Facebook_Logo_%282019%29.png',
+                    icon: Icons.facebook,
+                    iconColor: const Color(0xFF1877F2),
                     text: 'Sign in with Facebook',
                     onTap: () {},
                   ),

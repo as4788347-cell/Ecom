@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'delivery_details_screen.dart';
 
 /// Data model representing a delivery tracking stage.
 class TrackingStep {
@@ -94,7 +95,42 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     Expanded(
                       child: SingleChildScrollView(
                         physics: const BouncingScrollPhysics(),
-                        child: _buildTimeline(trackingSteps),
+                        child: Column(
+                          children: [
+                            _buildTimeline(trackingSteps),
+                            const SizedBox(height: 20),
+                            SizedBox(
+                              width: double.infinity,
+                              height: 48,
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: _primaryDark,
+                                  foregroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const DeliveryDetailsScreen(),
+                                    ),
+                                  );
+                                },
+                                child: const Text(
+                                  'View Delivery Details',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                        ),
                       ),
                     ),
                   ],

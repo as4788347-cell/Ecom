@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'cart_screen.dart';
 import 'delivery_date_screen.dart';
 import 'home_screen.dart';
 
@@ -92,21 +91,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 
   void _navigateToCart() {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => CartScreen(
-          productName: widget.productName,
-          productPrice: widget.price,
-          quantity: _quantity,
-          selectedSize: _sizes[_selectedSizeIndex],
-          selectedColor: _colors[_selectedColorIndex],
-          imageAsset: widget.imageAsset,
-          imageUrl: widget.imageUrl,
-        ),
-      ),
-    );
+    _navigateToDelivery();
   }
 
   @override
@@ -752,44 +737,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
           // Add To Cart Button
           GestureDetector(
-            onTap: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  margin: const EdgeInsets.only(bottom: 85, left: 24, right: 24),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  content: Row(
-                    children: [
-                      const Icon(
-                        Icons.check_circle_rounded,
-                        color: Color(0xFF0096A5),
-                        size: 18,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Added to cart!',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  action: SnackBarAction(
-                    label: 'VIEW CART',
-                    textColor: const Color(0xFF7CCCD1),
-                    onPressed: _navigateToCart,
-                  ),
-                  backgroundColor: const Color(0xFF182232),
-                  duration: const Duration(milliseconds: 2000),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
+            onTap: _navigateToDelivery,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               decoration: BoxDecoration(

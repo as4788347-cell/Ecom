@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login_option_screen.dart';
 import 'register_screen.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -128,7 +129,7 @@ class SplashScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const RegisterScreen(),
+                        builder: (context) => const LoginOptionScreen(),
                       ),
                     );
                   },

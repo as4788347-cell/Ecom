@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'cart_screen.dart';
+import 'delivery_date_screen.dart';
 import 'home_screen.dart';
 import 'login_option_screen.dart';
 
@@ -22,7 +22,7 @@ class _AccountScreenState extends State<AccountScreen> {
   void _navigateToCart() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const CartScreen()),
+      MaterialPageRoute(builder: (context) => const DeliveryDateScreen()),
     );
   }
 

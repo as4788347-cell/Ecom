@@ -15,7 +15,6 @@ import 'create_new_password_screen.dart';
 import 'home_screen.dart';
 import 'search_screen.dart';
 import 'product_detail_screen.dart';
-import 'cart_screen.dart';
 import 'delivery_date_screen.dart';
 import 'delivery_address_screen.dart';
 
@@ -24,6 +23,8 @@ import 'payment_options_screen.dart';
 import 'payment_details_screen.dart';
 import 'order_details_screen.dart';
 import 'order_tracking_screen.dart';
+import 'delivery_details_screen.dart';
+import 'cancel_order_screen.dart';
 import 'location_screen.dart';
 
 // Profile & Account Screens
@@ -68,11 +69,12 @@ class MyApp extends StatelessWidget {
         '/delivery-date': (context) => const DeliveryDateScreen(),
         '/delivery-address': (context) => const DeliveryAddressScreen(),
         '/location': (context) => const LocationScreen(),
-        '/cart': (context) => const CartScreen(),
         '/payment-options': (context) => const PaymentOptionsScreen(),
         '/payment-details': (context) => const PaymentDetailsScreen(),
         '/order-details': (context) => const OrderDetailsScreen(),
         '/order-tracking': (context) => const OrderTrackingScreen(),
+        '/delivery-details': (context) => const DeliveryDetailsScreen(),
+        '/cancel-order': (context) => const CancelOrderScreen(),
         '/account': (context) => const AccountScreen(),
       },
     );
