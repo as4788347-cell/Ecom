@@ -29,6 +29,31 @@ import 'location_screen.dart';
 
 // Profile & Account Screens
 import 'account_.dart';
+import 'complet_account_detail.dart';
+import 'pickup_address_screen.dart';
+import 'pickup_address_updated_screen.dart';
+import 'Bank_Detailscreen.dart';
+import 'bank_cheque_verification_screen.dart';
+import 'supplier_details_screen.dart';
+import 'supplier_menu_screen.dart';
+import 'supplier_orders_screen.dart';
+import 'supplier_home_screen.dart';
+import 'supplier_inventory_screen.dart';
+import 'supplier_settings_screen.dart';
+import 'supplier_whatsapp_notifications_screen.dart';
+import 'supplier_bank_details_status_screen.dart';
+import 'supplier_gst_details_screen.dart';
+import 'supplier_legal_policies_screen.dart';
+import 'supplier_email_notifications_screen.dart';
+import 'supplier_notice_board_screen.dart';
+import 'supplier_leave_reason_screen.dart';
+import 'supplier_support_screen.dart';
+import 'supplier_return_issues_screen.dart';
+import 'supplier_return_tracking_screen.dart';
+import 'supplier_raise_ticket_screen.dart';
+import 'supplier_payments_screen.dart';
+import 'supplier_compensation_recoveries_screen.dart';
+import 'supplier_catalog_upload_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -76,6 +101,45 @@ class MyApp extends StatelessWidget {
         '/delivery-details': (context) => const DeliveryDetailsScreen(),
         '/cancel-order': (context) => const CancelOrderScreen(),
         '/account': (context) => const AccountScreen(),
+        '/complete-account-details': (context) =>
+            const CompleteAccountDetailsScreen(),
+        '/pickup-address': (context) => const PickupAddressScreen(),
+        '/pickup-address-updated': (context) =>
+            const PickupAddressUpdatedScreen(),
+        '/bank-details': (context) => const BankDetailsScreen(),
+        '/bank-cheque-verification': (context) =>
+            const BankChequeVerificationScreen(),
+        '/supplier-details': (context) => const SupplierDetailsScreen(),
+        '/supplier-menu': (context) => const SupplierMenuScreen(),
+        '/supplier-orders': (context) => const SupplierOrdersScreen(),
+        '/supplier-home': (context) => const SupplierHomeScreen(),
+        '/supplier-inventory': (context) => const SupplierInventoryScreen(),
+        '/supplier-settings': (context) => const SupplierSettingsScreen(),
+        '/supplier-whatsapp-notifications': (context) =>
+            const SupplierWhatsappNotificationsScreen(),
+        '/supplier-bank-details-status': (context) =>
+            const SupplierBankDetailsStatusScreen(),
+        '/supplier-gst-details': (context) => const SupplierGstDetailsScreen(),
+        '/supplier-legal-policies': (context) =>
+            const SupplierLegalPoliciesScreen(),
+        '/supplier-email-notifications': (context) =>
+            const SupplierEmailNotificationsScreen(),
+        '/supplier-notice-board': (context) =>
+            const SupplierNoticeBoardScreen(),
+        '/supplier-leave-reason': (context) =>
+            const SupplierLeaveReasonScreen(),
+        '/supplier-support': (context) => const SupplierSupportScreen(),
+        '/supplier-return-issues': (context) =>
+            const SupplierReturnIssuesScreen(),
+        '/supplier-return-tracking': (context) =>
+            const SupplierReturnTrackingScreen(),
+        '/supplier-raise-ticket': (context) =>
+            const SupplierRaiseTicketScreen(),
+        '/supplier-payments': (context) => const SupplierPaymentsScreen(),
+        '/supplier-compensation-recoveries': (context) =>
+            const SupplierCompensationRecoveriesScreen(),
+        '/supplier-catalog-upload': (context) =>
+            const SupplierCatalogUploadScreen(),
       },
     );
   }

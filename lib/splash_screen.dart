@@ -27,16 +27,16 @@ class SplashScreen extends StatelessWidget {
             children: [
               const Spacer(flex: 3),
 
-              // Welcome Image / Logo (Using the local asset specified by user)
+              // Welcome Image / Logo
               ClipRRect(
                 borderRadius: BorderRadius.circular(24),
                 child: Image.asset(
-                  'assets/1image.png',
+                  'assets/images/1image.png',
                   width: 280,
                   height: 280,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
-                    // Fallback to placeholder icon if image does not exist
+                    // Fallback to placeholder icon if image does not load
                     return Container(
                       width: 280,
                       height: 280,

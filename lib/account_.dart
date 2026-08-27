@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'complet_account_detail.dart';
 import 'delivery_date_screen.dart';
 import 'home_screen.dart';
 import 'login_option_screen.dart';
+import 'payment_details_screen.dart';
+import 'supplier_menu_screen.dart';
 
 /// Account Screen displaying user profile details and settings / management options.
 class AccountScreen extends StatefulWidget {
@@ -289,11 +292,11 @@ class _AccountScreenState extends State<AccountScreen> {
                     _buildMenuButton(
                       title: 'Bank & UPI Details',
                       onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Bank & UPI Details opened'),
-                            backgroundColor: Color(0xFF182232),
-                            behavior: SnackBarBehavior.floating,
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const CompleteAccountDetailsScreen(),
                           ),
                         );
                       },
@@ -305,12 +308,12 @@ class _AccountScreenState extends State<AccountScreen> {
                     _buildMenuButton(
                       title: 'Shared Products',
                       onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Shared Products opened'),
-                            backgroundColor: Color(0xFF182232),
-                            behavior: SnackBarBehavior.floating,
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const HomeScreen(),
                           ),
+                          (route) => false,
                         );
                       },
                     ),
@@ -337,11 +340,10 @@ class _AccountScreenState extends State<AccountScreen> {
                     _buildMenuButton(
                       title: 'Payments',
                       onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Payment history opened'),
-                            backgroundColor: Color(0xFF182232),
-                            behavior: SnackBarBehavior.floating,
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const PaymentDetailsScreen(),
                           ),
                         );
                       },
@@ -353,11 +355,27 @@ class _AccountScreenState extends State<AccountScreen> {
                     _buildMenuButton(
                       title: 'Become a Supplier',
                       onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Supplier registration form opened'),
-                            backgroundColor: Color(0xFF0096A5),
-                            behavior: SnackBarBehavior.floating,
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const CompleteAccountDetailsScreen(),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // 6b. Supplier Dashboard (ATS Global Tech)
+                    _buildMenuButton(
+                      title: 'Supplier Panel (ATS Global Tech)',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const SupplierMenuScreen(),
                           ),
                         );
                       },

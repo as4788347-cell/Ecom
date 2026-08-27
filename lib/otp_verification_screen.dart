@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'login_option_screen.dart';
+import 'home_screen.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
   const OtpVerificationScreen({super.key});
@@ -124,11 +124,12 @@ class OtpVerificationScreen extends StatelessWidget {
                   // Action Button ("Get Start")
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(
+                      Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const LoginOptionScreen(),
+                          builder: (context) => const HomeScreen(),
                         ),
+                        (route) => false,
                       );
                     },
                     child: Container(

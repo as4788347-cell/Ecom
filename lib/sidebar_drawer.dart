@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'complet_account_detail.dart';
 import 'login_option_screen.dart';
+import 'supplier_home_screen.dart';
 
 /// App Sidebar Drawer matching the exact visual design.
 /// Contains top shopping illustration, custom styled menu items:
@@ -219,8 +221,16 @@ class AppDrawer extends StatelessWidget {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Later', style: TextStyle(color: Color(0xFF64748B))),
+            onPressed: () {
+              Navigator.pop(ctx);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const CompleteAccountDetailsScreen(),
+                ),
+              );
+            },
+            child: const Text('Register New', style: TextStyle(color: Color(0xFF64748B))),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -230,16 +240,14 @@ class AppDrawer extends StatelessWidget {
             ),
             onPressed: () {
               Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Supplier registration portal will open shortly!'),
-                  backgroundColor: Color(0xFF0096A5),
-                  behavior: SnackBarBehavior.floating,
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SupplierHomeScreen(),
                 ),
               );
             },
-            child: const Text('Join as Supplier'),
+            child: const Text('Seller Dashboard'),
           ),
         ],
       ),
