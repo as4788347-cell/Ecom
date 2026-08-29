@@ -17,6 +17,8 @@ import 'search_screen.dart';
 import 'product_detail_screen.dart';
 import 'delivery_date_screen.dart';
 import 'delivery_address_screen.dart';
+import 'favorites_screen.dart';
+import 'chat_screen.dart';
 
 // Checkout, Payment & Order Screens
 import 'payment_options_screen.dart';
@@ -29,6 +31,7 @@ import 'location_screen.dart';
 
 // Profile & Account Screens
 import 'account_.dart';
+import 'legal_policies_screen.dart';
 import 'complet_account_detail.dart';
 import 'pickup_address_screen.dart';
 import 'pickup_address_updated_screen.dart';
@@ -89,6 +92,8 @@ class MyApp extends StatelessWidget {
         '/email-verification': (context) => const EmailVerificationScreen(),
         '/create-new-password': (context) => const CreateNewPasswordScreen(),
         '/home': (context) => const HomeScreen(),
+        '/favorites': (context) => const FavoritesScreen(),
+        '/chat': (context) => const ChatScreen(),
         '/search': (context) => const SearchScreen(),
         '/product-detail': (context) => const ProductDetailScreen(),
         '/delivery-date': (context) => const DeliveryDateScreen(),
@@ -101,6 +106,7 @@ class MyApp extends StatelessWidget {
         '/delivery-details': (context) => const DeliveryDetailsScreen(),
         '/cancel-order': (context) => const CancelOrderScreen(),
         '/account': (context) => const AccountScreen(),
+        '/legal-policies': (context) => const LegalPoliciesScreen(),
         '/complete-account-details': (context) =>
             const CompleteAccountDetailsScreen(),
         '/pickup-address': (context) => const PickupAddressScreen(),

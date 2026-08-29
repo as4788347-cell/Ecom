@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'chat_screen.dart';
 import 'complet_account_detail.dart';
 import 'delivery_date_screen.dart';
 import 'home_screen.dart';
+import 'legal_policies_screen.dart';
 import 'login_option_screen.dart';
 import 'payment_details_screen.dart';
 import 'supplier_menu_screen.dart';
@@ -77,12 +79,9 @@ class _AccountScreenState extends State<AccountScreen> {
               subtitle: const Text('Average response time: 2 mins'),
               onTap: () {
                 Navigator.pop(ctx);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Connecting to customer support...'),
-                    backgroundColor: Color(0xFF0096A5),
-                    behavior: SnackBarBehavior.floating,
-                  ),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ChatScreen()),
                 );
               },
             ),
@@ -403,11 +402,10 @@ class _AccountScreenState extends State<AccountScreen> {
                     _buildMenuButton(
                       title: 'Legal and Policies',
                       onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Terms & Privacy Policy opened'),
-                            backgroundColor: Color(0xFF182232),
-                            behavior: SnackBarBehavior.floating,
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LegalPoliciesScreen(),
                           ),
                         );
                       },

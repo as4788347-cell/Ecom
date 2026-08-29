@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'account_.dart';
+import 'chat_screen.dart';
 import 'delivery_date_screen.dart';
+import 'favorites_manager.dart';
+import 'favorites_screen.dart';
 import 'product_detail_screen.dart';
 import 'product_catalog.dart';
 import 'search_screen.dart';
@@ -84,40 +87,85 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Product Image Container
+            // Product Image Container with Favorite Heart Button
             Expanded(
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(16),
-                ),
-                child: Image.network(
-                  product.imageUrl,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, progress) {
-                    if (progress == null) return child;
-                    return const Center(
-                      child: SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Color(0xFF0096A5),
-                        ),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(16),
                       ),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFFF1F5F9),
-                      child: const Icon(
-                        Icons.broken_image_outlined,
-                        size: 32,
-                        color: Color(0xFF94A3B8),
+                      child: Image.network(
+                        product.imageUrl,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        loadingBuilder: (context, child, progress) {
+                          if (progress == null) return child;
+                          return const Center(
+                            child: SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Color(0xFF0096A5),
+                              ),
+                            ),
+                          );
+                        },
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: const Color(0xFFF1F5F9),
+                            child: const Icon(
+                              Icons.broken_image_outlined,
+                              size: 32,
+                              color: Color(0xFF94A3B8),
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  ),
+
+                  // Floating Favorite Heart Button
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: ValueListenableBuilder<List<Product>>(
+                      valueListenable: FavoritesManager.instance.favoritesNotifier,
+                      builder: (context, favorites, child) {
+                        final isFav = FavoritesManager.instance.isFavorite(product);
+                        return GestureDetector(
+                          onTap: () {
+                            FavoritesManager.instance.toggleFavorite(product, context: context);
+                          },
+                          child: Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.9),
+                              shape: BoxShape.circle,
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Color(0x20000000),
+                                  blurRadius: 4,
+                                  offset: Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: Center(
+                              child: Icon(
+                                isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                                color: isFav ? const Color(0xFFE11D48) : const Color(0xFF64748B),
+                                size: 18,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -303,23 +351,33 @@ class HomeScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              // Image Positioning
+                              // Image Positioning (Slightly smaller, neatly framed with face visible)
                               Positioned(
-                                right: 0,
-                                bottom: 0,
-                                top: 0,
-                                child: ClipRRect(
-                                  borderRadius: const BorderRadius.only(
-                                    topRight: Radius.circular(20),
-                                    bottomRight: Radius.circular(20),
+                                right: 12,
+                                top: 10,
+                                bottom: 10,
+                                child: Container(
+                                  width: 135,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(14),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: Color(0x30000000),
+                                        blurRadius: 8,
+                                        offset: Offset(0, 3),
+                                      ),
+                                    ],
                                   ),
-                                  child: Image.network(
-                                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=400&auto=format&fit=crop',
-                                    fit: BoxFit.cover,
-                                    width: 170,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            const SizedBox(),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(14),
+                                    child: Image.network(
+                                      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=500&auto=format&fit=crop&crop=top',
+                                      fit: BoxFit.cover,
+                                      alignment: const Alignment(0, -0.7),
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              const SizedBox(),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -473,15 +531,77 @@ class HomeScreen extends StatelessWidget {
                         size: 26,
                       ),
                     ),
-                    const Icon(
-                      Icons.chat_bubble_outline,
-                      color: Color(0xFF64748B),
-                      size: 26,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ChatScreen(),
+                          ),
+                        );
+                      },
+                      child: const Icon(
+                        Icons.chat_bubble_outline_rounded,
+                        color: Color(0xFF64748B),
+                        size: 26,
+                      ),
                     ),
-                    const Icon(
-                      Icons.favorite_border,
-                      color: Color(0xFF64748B),
-                      size: 26,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const FavoritesScreen(),
+                          ),
+                        );
+                      },
+                      child: ValueListenableBuilder<List<Product>>(
+                        valueListenable:
+                            FavoritesManager.instance.favoritesNotifier,
+                        builder: (context, favorites, child) {
+                          final hasFavs = favorites.isNotEmpty;
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Icon(
+                                hasFavs
+                                    ? Icons.favorite_rounded
+                                    : Icons.favorite_border,
+                                color: hasFavs
+                                    ? const Color(0xFFE11D48)
+                                    : const Color(0xFF64748B),
+                                size: 26,
+                              ),
+                              if (hasFavs)
+                                Positioned(
+                                  top: -4,
+                                  right: -6,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(3),
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFF0096A5),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    constraints: const BoxConstraints(
+                                      minWidth: 16,
+                                      minHeight: 16,
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        '${favorites.length}',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 9,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
                     ),
                     GestureDetector(
                       onTap: () {

@@ -15,32 +15,34 @@ class SupplierReturnIssuesScreen extends StatefulWidget {
 
 class _SupplierReturnIssuesScreenState
     extends State<SupplierReturnIssuesScreen> {
-  int? _selectedIssueIndex;
+  int? _selectedIssueIndex = 0;
 
   final List<String> _issues = const [
+    'I have not receive my Return/RTO shipment',
     'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
-    'I have receive wrong return',
+    'Received damaged return item',
+    'Return package was empty / item missing',
+    'Received used or defective item in return',
+    'Customer return period expired but return accepted',
+    'RTO marked delivered but not physically received',
+    'Customer sent back different brand/item',
+    'Excessive return courier charges deducted',
+    'Courier partner refused return pickup',
   ];
 
   void _onSelectIssue(int index) {
     setState(() {
       _selectedIssueIndex = index;
     });
+  }
 
-    // Navigate to Screenshot 2 (Return/RTO shipment tracking & help)
+  void _onNext() {
+    final selectedIndex = _selectedIssueIndex ?? 0;
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => SupplierReturnTrackingScreen(
-          issueTitle: _issues[index],
+          issueTitle: _issues[selectedIndex],
         ),
       ),
     );
@@ -71,7 +73,7 @@ class _SupplierReturnIssuesScreenState
               // Top Bar
               _buildTopBar(),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
 
               // Section Heading: "Select your issues"
               Padding(
@@ -94,7 +96,7 @@ class _SupplierReturnIssuesScreenState
               // Scrollable Issues List
               Expanded(
                 child: ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                   physics: const BouncingScrollPhysics(),
                   itemCount: _issues.length,
                   separatorBuilder: (context, index) =>
@@ -107,6 +109,34 @@ class _SupplierReturnIssuesScreenState
                       onTap: () => _onSelectIssue(index),
                     );
                   },
+                ),
+              ),
+
+              // Bottom "Next" Button
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton(
+                    onPressed: _onNext,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF182232),
+                      foregroundColor: Colors.white,
+                      elevation: 2,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: const Text(
+                      'Next',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ],

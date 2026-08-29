@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'supplier_bank_details_status_screen.dart';
 import 'supplier_whatsapp_notifications_screen.dart';
 import 'supplier_gst_details_screen.dart';
-import 'supplier_legal_policies_screen.dart';
+import 'legal_policies_screen.dart';
 import 'supplier_email_notifications_screen.dart';
 
 /// Supplier Settings Screen matching Screenshot 1.
@@ -106,7 +106,7 @@ class SupplierSettingsScreen extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                             builder: (context) =>
-                                const SupplierLegalPoliciesScreen(),
+                                const LegalPoliciesScreen(),
                           ),
                         );
                       },

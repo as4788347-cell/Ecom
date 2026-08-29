@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'delivery_date_screen.dart';
+import 'favorites_manager.dart';
 import 'home_screen.dart';
+import 'product_catalog.dart';
 
 /// Product Detail Screen showcasing product images, rating, quantity stepper,
 /// color/size variation selectors, industry attributes, delivery check option,
@@ -31,7 +33,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   int _quantity = 1;
   int _selectedColorIndex = 0;
   int _selectedSizeIndex = 5; // Default "2XL" matching mockup
-  bool _isFavorite = false;
 
   final PageController _pageController = PageController();
 
@@ -231,36 +232,36 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           // Actions: Wishlist, Share, Cart
           Row(
             children: [
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    _isFavorite = !_isFavorite;
-                  });
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        _isFavorite
-                            ? 'Added to wishlist!'
-                            : 'Removed from wishlist!',
-                      ),
-                      duration: const Duration(seconds: 1),
-                      backgroundColor: const Color(0xFF182232),
-                      behavior: SnackBarBehavior.floating,
-                      margin: const EdgeInsets.only(bottom: 85, left: 24, right: 24),
+              ValueListenableBuilder<List<Product>>(
+                valueListenable: FavoritesManager.instance.favoritesNotifier,
+                builder: (context, favorites, child) {
+                  final isFav = FavoritesManager.instance.isFavoriteByName(widget.productName);
+                  return IconButton(
+                    onPressed: () {
+                      final product = mockProducts.firstWhere(
+                        (p) => p.name.toLowerCase() == widget.productName.toLowerCase(),
+                        orElse: () => Product(
+                          name: widget.productName,
+                          price: widget.price,
+                          rating: widget.rating,
+                          imageUrl: widget.imageUrl ?? '',
+                          category: 'Fashion',
+                        ),
+                      );
+                      FavoritesManager.instance.toggleFavorite(product, context: context);
+                    },
+                    icon: Icon(
+                      isFav
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      size: 26,
+                      color: isFav
+                          ? const Color(0xFFE11D48)
+                          : const Color(0xFF182232),
                     ),
+                    splashRadius: 22,
                   );
                 },
-                icon: Icon(
-                  _isFavorite
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
-                  size: 26,
-                  color: _isFavorite
-                      ? const Color(0xFFE11D48)
-                      : const Color(0xFF182232),
-                ),
-                splashRadius: 22,
               ),
               IconButton(
                 onPressed: () {
