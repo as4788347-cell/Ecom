@@ -16,7 +16,7 @@ class AccountScreen extends StatefulWidget {
   const AccountScreen({
     super.key,
     this.userName = 'Aman Singh',
-    this.userEmail = 'user1234@gmail.com',
+    this.userEmail = 'as4788347@gmail.com',
   });
 
   @override

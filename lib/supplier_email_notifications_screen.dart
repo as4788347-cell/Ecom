@@ -13,7 +13,7 @@ class SupplierEmailNotificationsScreen extends StatefulWidget {
 class _SupplierEmailNotificationsScreenState
     extends State<SupplierEmailNotificationsScreen> {
   final TextEditingController _emailController =
-      TextEditingController(text: 'Vinodkumar1062@gmail.com');
+      TextEditingController(text: 'as4788347@gmail.com');
 
   @override
   void dispose() {
